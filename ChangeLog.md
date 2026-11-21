@@ -1,0 +1,37 @@
+[[Home]] > 変更履歴
+
+リリースの詳細は https://github.com/yoya/Flapp/releases にあります。
+
+# 1.2.0（2026-11-21）
+
+機能の追加だけで、既存の属性・オプション・動きは変わりません。
+
+ * **機能を絞った版**: `npm run build` で、構成ごとに 1 ファイルの束（最小化済み）を `dist/` に作れるようになりました（Flash Player 8 / 12、Flash Lite 1.1 / 2 / 4、
+   ビデオ抜き、AS3 抜き、アニメーションだけ など 11 構成）。→ [[機能を絞った版|Profiles]]
+ * **Flash Lite の FSCommand2**: `<flapp-player flash-lite>`、`Movie.load` の `fscommand2`、`embed()` の `flashLite` で、FSCommand2 を Flash Lite として実行します。
+   付けないときは、これまでどおり（デスクトップ版の実機と同じく）読み飛ばします。
+
+# 1.1.0（2026-11-21）
+
+ * **スマートフォン対応**: 再生ページ・埋め込み・解析ページが、iPhone（Safari）と Android（Chrome）の画面で使えるようになりました（タッチ、画面の幅への縮小、
+   画面のキーボード）。
+ * **解析ページの見本**: 画像・シェイプ・スプライトのサムネイルとプレビュー。
+ * **`tools/swfdump.js`**: `-d`（`--detail`）と `--hex`。
+ * **英語版の README**（`README.en.md`）。
+
+版番号 1.0.2 は使っていません（機能の追加なので 1.1.0 にしました）。
+
+# 1.0.1（2026-11-21）
+
+ * SWF インスペクタを `www/` から `web/inspect.html` に移しました。再生ページと解析ページを相互にリンクしました。
+ * ファイルとして開いた解析ページに SWF を落とすと、ブラウザが SWF を開いていたのを直しました。ページ全体をドロップ先にしました。
+
+# 1.0.0（2026-11-21）
+
+最初のリリースです。
+
+ * FWS・CWS・ZWS の SWF。図形、ビットマップ、モーフ、文字、ボタン、マスク、ブレンド、9 分割拡大、フィルタ、3D 変形
+ * ActionScript 1 / 2（AVM1）と ActionScript 3（AVM2）
+ * 音（PCM、ADPCM、MP3）とビデオ（Sorenson H.263、Screen Video、VP6、アルファ付きの VP6）
+ * `<flapp-player>` による埋め込みと、信用する SWF の通信の決まり（`allow-networking`・`allow-origins`・`credentials`・`allow-navigation`・`redirect-to`）
+ * SWF インスペクタ

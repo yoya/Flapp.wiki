@@ -1,1 +1,82 @@
-Welcome to the Flapp wiki!
+# 紹介
+
+Flapp は、Flash の SWF ファイルをブラウザで再生する Flash Player です。JavaScript だけで書かれていて、依存するパッケージはありません。
+ページに `<flapp-player>` 要素を置くと、Flash の `<embed>` の代わりに SWF を再生します。
+
+Flapp は、Claude Code に Flash の仕様書（SWF File Format Specification v19、AVM2 Overview、Video File Format Specification v10）を渡して作られました。
+仕様書に書かれていない挙動は、同じ SWF を実機（Adobe Animate に付いている Flash Player のデバッガ版）で再生し、`trace()` の出力や画面と突き合わせて合わせています。
+実機は挙動を確かめるためだけに使い、そのコードは解析も移植もしていません。
+
+この wiki は、1.2.0（2026 年 11 月）の実装に合わせて書いています。
+
+# 機能
+
+ * **ファイル**: 無圧縮（FWS）、zlib 圧縮（CWS）、LZMA 圧縮（ZWS）の SWF
+ * **表示**: 図形（単色・グラデーション・ビットマップの塗りと線）、ビットマップ、モーフ、文字（静的なテキストとテキストフィールド、`htmlText`、スタイルシート）、
+   ボタン、マスク、ブレンド、9 分割拡大、シーン、フィルタ（ぼかし・影・光彩・ベベル・グラデーション光彩・グラデーションベベル・色行列・畳み込み・変位マップ）、3D 変形
+ * **スクリプト**: ActionScript 1 / 2（AVM1）と ActionScript 3（AVM2）。命令を 1 つずつ解釈して実行します（`eval` やコード生成はしません）
+ * **音**: イベント音とストリーム音（PCM、ADPCM、MP3）
+ * **ビデオ**: 埋め込みのビデオと FLV（Sorenson H.263、Screen Video、VP6、アルファ付き VP6。ブラウザでは H.264 も）
+ * **入力**: マウス、キーボード、タッチ（スマートフォン）
+ * **安全**: SWF は、既定では信用できない入力として扱います。通信もページの移動もしません。→ [[安全の方針|Security]]
+ * **機能を絞った版**: 使わない機能を外して、読み込む JavaScript を小さくできます（Flash Lite 1.1 / 2 / 4、Flash Player 8 / 12 相当など）。→ [[機能を絞った版|Profiles]]
+ * **SWF インスペクタ**: SWF の中身を表にするページと、コマンド（`tools/swfdump.js`）。→ [[SWF インスペクタ|Inspector]]
+
+# かんたんな例
+
+```html
+<script type="module" src="web/flapp.js"></script>
+<flapp-player src="movie.swf"></flapp-player>
+```
+
+ES モジュールを読むので、ファイルとしてではなく http で配信してください。手元で試すなら、リポジトリで次を実行して `http://localhost:8123/web/index.html` を開きます。
+
+```
+npm run serve
+```
+
+# ドキュメント
+
+| ページ | 内容 |
+|---|---|
+| [インストール](Install) | 動作環境、入手、手元での実行 |
+| [使い方](Usage) | 再生ページ、`<flapp-player>` の埋め込み、スマートフォン、Flash Lite の FSCommand2 |
+| [API](API) | コードから使う（`Movie.load` のオプション、入力、描画・音・ビデオの出力） |
+| [安全の方針](Security) | 信用しない入力、実行の上限、信用するときの通信の決まり |
+| [機能を絞った版](Profiles) | 構成、大きさ、作り方、しくみ |
+| [SWF インスペクタ](Inspector) | 解析ページ（`web/inspect.html`）と `tools/swfdump.js` |
+| [設計](Design) | 全体の構成、層の分け方、設計の方針 |
+| [実装](Internals) | モジュールごとのしくみ、フレームの進め方、描画 |
+| [ActionScript](ActionScript) | AVM1 / AVM2 の実装と、組み込みのクラス |
+| [タグ](Tags) | SWF のタグごとの対応 |
+| [テスト](Testing) | テストと、実機との照合のしかた |
+| [既知の問題](Known-Issues) | 未対応のもの、実機と違うところ |
+| [FAQ](FAQ) | よくある質問 |
+| [変更履歴](ChangeLog) | リリースの履歴 |
+| [資料](SWF) | 仕様書、関連プロジェクト |
+
+# 動作環境
+
+ * ブラウザ: ES モジュールと Canvas 2D が使えるもの（Chrome、Safari、Firefox など）。スマートフォンの iPhone（Safari）・Android（Chrome）の画面にも合わせてあります
+ * Node.js（22 で確認）: 開発用のサーバ、テスト、道具に使います。描画をしなければ、Node.js だけでも再生できます
+
+詳しくは [[インストール|Install]] を見てください。
+
+# ダウンロード
+
+ * https://github.com/yoya/Flapp （ソースコード）
+ * https://github.com/yoya/Flapp/releases （リリース）
+
+# 既知の問題
+
+ * 端末のフォントで決まる文字の寸法など、実機と同じにならないところがあります
+ * AVM2 のバイトコードの検証（VerifyError）はしません。定義の無いクラスを参照したときの例外が、実機と違うことがあります
+ * スマートフォンへの対応は、パソコンのブラウザをスマートフォンの画面の大きさ・タッチ入力にして確かめたもので、実機では確かめていません
+
+一覧は [[既知の問題|Known-Issues]] にまとめています。
+
+# ライセンス
+
+Copyright (c) 2026 Yoshihiro Yamazaki。
+
+VP6 には公開された仕様が無いので、VP6 の復号（`src/video/vp6.js`）だけは FFmpeg の復号器を JavaScript に移したものです。このファイルと、テスト用の素材を作る `tools/mkvp6.js` は、FFmpeg と同じ LGPL 2.1 以降です（`LICENSES/LGPL-2.1-or-later.txt`。著作権の表示は vp6.js の冒頭）。ビデオを含む束（[[機能を絞った版|Profiles]]）は、先頭のコメントにそのことを書いています。
