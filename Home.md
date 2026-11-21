@@ -39,21 +39,21 @@ npm run serve
 
 | ページ | 内容 |
 |---|---|
-| [インストール](Install) | 動作環境、入手、手元での実行 |
-| [使い方](Usage) | 再生ページ、`<flapp-player>` の埋め込み、スマートフォン、Flash Lite の FSCommand2 |
-| [API](API) | コードから使う（`Movie.load` のオプション、入力、描画・音・ビデオの出力） |
-| [安全の方針](Security) | 信用しない入力、実行の上限、信用するときの通信の決まり |
-| [機能を絞った版](Profiles) | 構成、大きさ、作り方、しくみ |
-| [SWF インスペクタ](Inspector) | 解析ページ（`web/inspect.html`）と `tools/swfdump.js` |
-| [設計](Design) | 全体の構成、層の分け方、設計の方針 |
-| [実装](Internals) | モジュールごとのしくみ、フレームの進め方、描画 |
-| [ActionScript](ActionScript) | AVM1 / AVM2 の実装と、組み込みのクラス |
-| [タグ](Tags) | SWF のタグごとの対応 |
-| [テスト](Testing) | テストと、実機との照合のしかた |
-| [既知の問題](Known-Issues) | 未対応のもの、実機と違うところ |
-| [FAQ](FAQ) | よくある質問 |
-| [変更履歴](ChangeLog) | リリースの履歴 |
-| [資料](SWF) | 仕様書、関連プロジェクト |
+| [インストール](https://github.com/yoya/Flapp/wiki/Install) | 動作環境、入手、手元での実行 |
+| [使い方](https://github.com/yoya/Flapp/wiki/Usage) | 再生ページ、`<flapp-player>` の埋め込み、スマートフォン、Flash Lite の FSCommand2 |
+| [API](https://github.com/yoya/Flapp/wiki/API) | コードから使う（`Movie.load` のオプション、入力、描画・音・ビデオの出力） |
+| [安全の方針](https://github.com/yoya/Flapp/wiki/Security) | 信用しない入力、実行の上限、信用するときの通信の決まり |
+| [機能を絞った版](https://github.com/yoya/Flapp/wiki/Profiles) | 構成、大きさ、作り方、しくみ |
+| [SWF インスペクタ](https://github.com/yoya/Flapp/wiki/Inspector) | 解析ページ（`web/inspect.html`）と `tools/swfdump.js` |
+| [設計](https://github.com/yoya/Flapp/wiki/Design) | 全体の構成、層の分け方、設計の方針 |
+| [実装](https://github.com/yoya/Flapp/wiki/Internals) | モジュールごとのしくみ、フレームの進め方、描画 |
+| [ActionScript](https://github.com/yoya/Flapp/wiki/ActionScript) | AVM1 / AVM2 の実装と、組み込みのクラス |
+| [タグ](https://github.com/yoya/Flapp/wiki/Tags) | SWF のタグごとの対応 |
+| [テスト](https://github.com/yoya/Flapp/wiki/Testing) | テストと、実機との照合のしかた |
+| [既知の問題](https://github.com/yoya/Flapp/wiki/Known-Issues) | 未対応のもの、実機と違うところ |
+| [FAQ](https://github.com/yoya/Flapp/wiki/FAQ) | よくある質問 |
+| [変更履歴](https://github.com/yoya/Flapp/wiki/ChangeLog) | リリースの履歴 |
+| [資料](https://github.com/yoya/Flapp/wiki/SWF) | 仕様書、関連プロジェクト |
 
 # 動作環境
 
@@ -88,7 +88,7 @@ JavaScript に移したもので、FFmpeg と同じライセンスになりま�
 | プレイヤーの本体（`src/`・`web/`。束ねた版では `dist/flapp.<構成>.min.js`） | MIT | いつも |
 | VP6 の復号器（`src/video/vp6.js`。束ねた版では `dist/flapp-vp6.js`） | LGPL 2.1 以降 | VP6 のビデオを映すときだけ |
 
- * 本体は VP6 の復号器を取り込みません。VP6 のビデオを映すときにだけ、別のファイルから読み込みます（→ [VP6 の復号器](Profiles#vp6-の復号器)）。
+ * 本体は VP6 の復号器を取り込みません。VP6 のビデオを映すときにだけ、別のファイルから読み込みます（→ [VP6 の復号器](https://github.com/yoya/Flapp/wiki/Profiles#vp6-の復号器)）。
    束ねた版は、MIT のコードだけでできています。
  * VP6 の復号器を配るときは、LGPL の本文（`dist/LGPL-2.1-or-later.txt`）を一緒に置いてください。`flapp-vp6.js` は最小化していない、ソースそのままのファイルです。
    利用者は、このファイルを置き換えるだけで、別の VP6 の復号器に差し替えられます。

@@ -32,10 +32,10 @@ npm run serve          # node tools/serve.js [port]
 
 | URL | ページ |
 |---|---|
-| `http://127.0.0.1:8123/web/index.html` | 再生ページ（SWF・FLV を選ぶかドロップする）→ [使い方](Usage) |
+| `http://127.0.0.1:8123/web/index.html` | 再生ページ（SWF・FLV を選ぶかドロップする）→ [使い方](https://github.com/yoya/Flapp/wiki/Usage) |
 | `http://127.0.0.1:8123/web/embed-demo.html` | `<flapp-player>` の埋め込みの例 |
-| `http://127.0.0.1:8123/web/inspect.html` | SWF インスペクタ → [SWF インスペクタ](Inspector) |
-| `http://127.0.0.1:8123/web/compare.html` | テスト用の SWF の、実機の画面との比較 → [テスト](Testing) |
+| `http://127.0.0.1:8123/web/inspect.html` | SWF インスペクタ → [SWF インスペクタ](https://github.com/yoya/Flapp/wiki/Inspector) |
+| `http://127.0.0.1:8123/web/compare.html` | テスト用の SWF の、実機の画面との比較 → [テスト](https://github.com/yoya/Flapp/wiki/Testing) |
 
 ES モジュールを読むので、ページをファイルとして（`file://`）開いても動きません。
 

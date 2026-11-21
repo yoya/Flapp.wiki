@@ -50,7 +50,7 @@ Flash の `<embed>` の代わりです。大きさは SWF のステージの大�
 | `allow-origins` | 信用するときに通信してよいオリジンを、空白で区切って並べる。`*` か省略なら、どこでも |
 | `credentials` | 信用するときの読み込みで、クッキーなどを送るか。`same-origin`（既定）、`omit`、`include` |
 | `allow-navigation` | `gesture`（既定。このページそのものの移動は、クリックやキーの直後 1 秒の間だけ）、`always` |
-| `redirect-to` | 試験用。localhost の起点（`http://127.0.0.1:18124` など）。→ [安全の方針](Security) |
+| `redirect-to` | 試験用。localhost の起点（`http://127.0.0.1:18124` など）。→ [安全の方針](https://github.com/yoya/Flapp/wiki/Security) |
 | `encoding` | SWF 5 以前の文字コード。省略すると、ブラウザの言語から決める |
 | `match-player` | 実機と同じに映さないものを映さない（`?matchPlayer` と同じ） |
 | `flash-lite` | FSCommand2 を Flash Lite として実行する（下の「Flash Lite の FSCommand2」） |
@@ -61,7 +61,7 @@ Flash の `<embed>` の代わりです。大きさは SWF のステージの大�
 
 | 名前 | 意味 |
 |---|---|
-| `movie` | 再生中の `Movie`（→ [API](API)）。読み込む前と止めた後は `null` |
+| `movie` | 再生中の `Movie`（→ [API](https://github.com/yoya/Flapp/wiki/API)）。読み込む前と止めた後は `null` |
 | `load(url か bytes, { label })` | SWF を読んで、最初から再生する。文字列なら `src` に入れる |
 | `stop()` | 再生を止めて、ムービーを捨てる（SharedObject は保存する） |
 

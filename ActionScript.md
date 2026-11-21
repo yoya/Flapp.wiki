@@ -38,7 +38,7 @@ AVM1 は、SWF のバージョンで挙動が変わります。Flapp は SWF の
 | データと通信 | `LoadVars`、`XML`・`XMLNode`、`MovieClipLoader`、`SharedObject`、`loadMovie`・`loadVariables`・`getURL`（ホストに任せる） |
 | 環境 | `System`（`System.capabilities` は固定の値）、`flash.external.ExternalInterface`（`available` は偽。実機のスタンドアロン版と同じ） |
 | Flash 8 | `flash.geom`（`Point`・`Rectangle`・`Matrix`・`ColorTransform`・`Transform`）、`flash.display.BitmapData`、`flash.filters`（9 種）、`MovieClip.filters`・`transform`・`attachBitmap`・`beginBitmapFill` |
-| Flash Lite | FSCommand2（ホストが `fscommand2` を渡したときだけ。→ [使い方](Usage)） |
+| Flash Lite | FSCommand2（ホストが `fscommand2` を渡したときだけ。→ [使い方](https://github.com/yoya/Flapp/wiki/Usage)） |
 
 ## イベント
 

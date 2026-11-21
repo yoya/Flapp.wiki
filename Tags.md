@@ -28,7 +28,7 @@ SWF のタグごとの対応です。番号と名前は SWF File Format Specific
 | 24 | Protect | － | 再生には関係しない |
 | 58 | EnableDebugger | － | |
 | 64 | EnableDebugger2 | － | |
-| 65 | ScriptLimits | － | Flapp は自分の上限を使う（→ [安全の方針](Security)）。インスペクタは値を出す |
+| 65 | ScriptLimits | － | Flapp は自分の上限を使う（→ [安全の方針](https://github.com/yoya/Flapp/wiki/Security)）。インスペクタは値を出す |
 | 66 | SetTabIndex | － | |
 | 77 | Metadata | － | インスペクタは中身を出す |
 | 93 | EnableTelemetry | － | |

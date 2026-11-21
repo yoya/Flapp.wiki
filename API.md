@@ -50,7 +50,7 @@ for (let i = 0; i < 100; i++) movie.advance();
 | `maxLength` | 256 MB | 受け付ける展開後の大きさ（ヘッダの FileLength）の上限 |
 | `maxInstances` | 100000 | 表示リストに同時に置ける表示オブジェクトの数の上限 |
 | `maxBitmapPixels` | 2^26 | 全ビットマップの画素数の合計の上限 |
-| `avm` | | スクリプトの上限 `{ maxSteps, maxAllocations, maxDepth }`。→ [安全の方針](Security) |
+| `avm` | | スクリプトの上限 `{ maxSteps, maxAllocations, maxDepth }`。→ [安全の方針](https://github.com/yoya/Flapp/wiki/Security) |
 | `trace` | | `(text) => void`。`trace()` の出力先。省略すると `movie.traces` に溜める |
 | `now` | 実時間 | `() => number`。`getTimer()` の経過ミリ秒 |
 | `random` | `Math.random` | 乱数 |
@@ -145,7 +145,7 @@ const movie = await Movie.load(bytes, {
 
 | 名前 | 意味 |
 |---|---|
-| `advance()` | 1 フレーム進める（→ [実装](Internals) の「フレームの進め方」） |
+| `advance()` | 1 フレーム進める（→ [実装](https://github.com/yoya/Flapp/wiki/Internals) の「フレームの進め方」） |
 | `frameRate` | フレームレート（スクリプトが変えることがある。0 は止まっている） |
 | `frameSize` | ステージの大きさ `{ xmin, xmax, ymin, ymax }`（twips。1 px = 20 twips） |
 | `version` | SWF のバージョン |
@@ -191,7 +191,7 @@ const movie = await Movie.load(bytes, {
 
 | 名前 | 意味 |
 |---|---|
-| `FlappPlayer` | `<flapp-player>` 要素のクラス（→ [使い方](Usage)） |
+| `FlappPlayer` | `<flapp-player>` 要素のクラス（→ [使い方](https://github.com/yoya/Flapp/wiki/Usage)） |
 | `embed(target, src, options)` | `<flapp-player>` を作って置く |
 | `trustedHttp(base, trace, policy)` | 信用する SWF の `network` と `media` を作る |
 | `trustedStorage(id, limit)` | 信用する SWF の `storage`（localStorage）を作る |

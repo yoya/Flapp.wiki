@@ -27,7 +27,7 @@ Node.js だけで動きます（描画はしません。trace、表示リスト�
 | `netlocal.test.js` | 通信で送る中身（メソッド、URL、Content-Type、ヘッダ、本文）。実機が送った内容と照らした値 |
 | `shared.test.js` | SharedObject の保存と読み戻し |
 | `web.test.js` | 埋め込み（`web/flapp.js`）の、信用する SWF の通信と保存の決まり |
-| `profiles.test.js` | 機能を絞った版。構成ごとに全部のテスト用の SWF を動かす（→ [機能を絞った版](Profiles)） |
+| `profiles.test.js` | 機能を絞った版。構成ごとに全部のテスト用の SWF を動かす（→ [機能を絞った版](https://github.com/yoya/Flapp/wiki/Profiles)） |
 | `inspect.test.js`・`swfdump.test.js` | SWF インスペクタ |
 | `fixtures.test.js` | コミット済みのテスト用の SWF が生成器の出力と一致し、実機の期待値が揃っていること |
 
