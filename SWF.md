@@ -14,7 +14,7 @@ Flapp の実装のもとにした仕様書です。リポジトリの `docs/` �
 
  * ITU-T H.263（1996 年版）: Sorenson H.263 のマクロブロック層・ブロック層の可変長符号の表
  * 7-Zip の LZMA 仕様書（lzma-specification、パブリックドメイン）: `src/swf/lzma.js`
- * FFmpeg（libavcodec）の VP6 の復号器: `src/video/vp6.js`（LGPL 2.1 以降。VP6 には公開された仕様が無いため）
+ * FFmpeg（libavcodec）の VP6 の復号器: `src/video/vp6.js`（LGPL 2.1 以降。VP6 には公開された仕様が無いため。本体とは別のファイルとして読み込む）
 
 # SWF の構造（あらまし）
 

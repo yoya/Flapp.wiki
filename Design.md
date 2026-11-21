@@ -17,7 +17,7 @@
 | 自分では外に出ない | 通信・ページの移動・保存・ファイルの読み込みは、ホストに頼む。ホストが関数を渡さなければ、何も起きない |
 | Node.js でも動く | 描画をしなければ Node.js だけで再生できる。テストはこの形で、実機の trace と比べる |
 | 機能を外せる | 機能の入り口を境界のモジュールに寄せてあり、差し替えるだけで外せる（→ [機能を絞った版](Profiles)） |
-| LGPL を閉じ込める | 公開された仕様の無い VP6 だけは FFmpeg の移植で、`src/video/vp6.js` 1 つに収める |
+| LGPL を閉じ込める | 公開された仕様の無い VP6 だけは FFmpeg の移植（LGPL）で、`src/video/vp6.js` 1 つに収める。本体（MIT）はこれを import せず、ホストが `Movie.load` の `vp6` で渡す。VP6 を映すときにだけ読み込む |
 
 # 全体の構成
 
@@ -54,7 +54,7 @@ src/shape/paths.js  図形を、塗りごとのパスに組み直す
 | `src/avm2/` | ActionScript 3 の仮想機械と組み込みのクラス | 使わない |
 | `src/render/` | Canvas 2D による描画と、フィルタの画素演算 | Canvas |
 | `src/audio/` | 音の復号と、Web Audio による出力 | Web Audio |
-| `src/video/` | FLV の分解と、ビデオの復号（H.263、Screen Video、VP6）。H.264 はブラウザのデコーダ | WebCodecs（H.264 だけ） |
+| `src/video/` | FLV の分解と、ビデオの復号（H.263、Screen Video、VP6）。H.264 はブラウザのデコーダ。VP6 の復号器（`vp6.js`）は、本体とは別に読み込む | WebCodecs（H.264 だけ） |
 | `src/absent/` | 機能を外した版で、境界のモジュールの代わりに置くもの | |
 | `web/` | ページに置く部品（`<flapp-player>`）、再生ページ、解析ページ | 使う |
 | `tools/` | 開発用の道具（サーバ、束ねる、テスト用の SWF を作る、実機を動かす、swfdump） | |

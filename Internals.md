@@ -137,11 +137,15 @@ SWF の辺は「左右どちらにどの塗りがあるか」（fill0 / fill1）
 | `video/flv.js` | FLV の分解（Video File Format Specification v10） |
 | `video/h263.js` | Sorenson H.263（SWF 仕様 14 章と ITU-T H.263） |
 | `video/screen.js` | Screen Video 1・2（SWF 仕様 14 章、付録 C） |
-| `video/vp6.js` | VP6（VP6F）とアルファ付きの VP6（VP6A）。FFmpeg の移植（LGPL 2.1 以降） |
+| `video/vp6.js` | VP6（VP6F）とアルファ付きの VP6（VP6A）。FFmpeg の移植（LGPL 2.1 以降）。ほかのモジュールを読み込まない 1 つのファイルで、本体は import しない |
 | `video/webcodecs.js` | H.264。ブラウザのデコーダ（WebCodecs）に任せる |
 | `player/video.js` | フレームを順に復号して、描画が使える画像にする。埋め込みのビデオ（DefineVideoStream / VideoFrame）と FLV の再生（`NetStream`） |
 
 復号に失敗したフレームは捨てて、前の絵を出し続けます。
+
+VP6 の復号器は、`player/video.js` の `vp6Source` が、ホストが `Movie.load` の `vp6` で渡した関数を、VP6 のビデオを映すときに 1 回だけ呼んで用意します
+（読み込み中は絵を出さず、読み込めたら、その時点のフレームから映します）。埋め込みの VP6 があれば、`Movie.load` が読み込みを待ちます。
+VP6 の復号器は別のファイルなので、復号の失敗は、例外のクラスではなく名前（`VideoError`）で見分けます。
 
 # ビットマップの操作（src/player/bitmapops.js）
 

@@ -7,7 +7,7 @@ Flapp は、Claude Code に Flash の仕様書（SWF File Format Specification v
 仕様書に書かれていない挙動は、同じ SWF を実機（Adobe Animate に付いている Flash Player のデバッガ版）で再生し、`trace()` の出力や画面と突き合わせて合わせています。
 実機は挙動を確かめるためだけに使い、そのコードは解析も移植もしていません。
 
-この wiki は、1.2.0（2026 年 11 月）の実装に合わせて書いています。
+この wiki は、1.2.0（2026 年 11 月）と、その後の変更（VP6 の復号器を別のファイルにしたこと、MIT ライセンスの採用）に合わせて書いています。
 
 # 機能
 
@@ -77,6 +77,19 @@ npm run serve
 
 # ライセンス
 
-Copyright (c) 2026 Yoshihiro Yamazaki。
+Flapp は **MIT ライセンス**です（[LICENSE](https://github.com/yoya/Flapp/blob/main/LICENSE)）。Copyright (c) 2026 Yoshihiro Yamazaki。
 
-VP6 には公開された仕様が無いので、VP6 の復号（`src/video/vp6.js`）だけは FFmpeg の復号器を JavaScript に移したものです。このファイルと、テスト用の素材を作る `tools/mkvp6.js` は、FFmpeg と同じ LGPL 2.1 以降です（`LICENSES/LGPL-2.1-or-later.txt`。著作権の表示は vp6.js の冒頭）。ビデオを含む束（[[機能を絞った版|Profiles]]）は、先頭のコメントにそのことを書いています。
+ただし、**VP6 の復号器（`src/video/vp6.js`）だけは LGPL 2.1 以降**です。VP6 には公開された仕様が無いので、このファイルだけは FFmpeg の復号器を
+JavaScript に移したもので、FFmpeg と同じライセンスになります（`LICENSES/LGPL-2.1-or-later.txt`。著作権の表示は vp6.js の冒頭）。
+テスト用の素材を作る `tools/mkvp6.js` も、復号器の内部に寄りかかっているので LGPL です（配布物には入りません）。
+
+| ファイル | ライセンス | 読み込まれるとき |
+|---|---|---|
+| プレイヤーの本体（`src/`・`web/`。束ねた版では `dist/flapp.<構成>.min.js`） | MIT | いつも |
+| VP6 の復号器（`src/video/vp6.js`。束ねた版では `dist/flapp-vp6.js`） | LGPL 2.1 以降 | VP6 のビデオを映すときだけ |
+
+ * 本体は VP6 の復号器を取り込みません。VP6 のビデオを映すときにだけ、別のファイルから読み込みます（→ [VP6 の復号器](Profiles#vp6-の復号器)）。
+   束ねた版は、MIT のコードだけでできています。
+ * VP6 の復号器を配るときは、LGPL の本文（`dist/LGPL-2.1-or-later.txt`）を一緒に置いてください。`flapp-vp6.js` は最小化していない、ソースそのままのファイルです。
+   利用者は、このファイルを置き換えるだけで、別の VP6 の復号器に差し替えられます。
+ * VP6 を配らないときは、`flapp-vp6.js` を置かなければ、MIT のコードだけで動きます（VP6 のビデオだけが映らず、警告が出ます）。

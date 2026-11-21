@@ -54,8 +54,18 @@ flapp/
 <flapp-player src="movie.swf"></flapp-player>
 ```
 
+VP6 のビデオは、`src/video/vp6.js` を読み込んで映します（VP6 のビデオを映すときだけ）。VP6 を配らないときは、このファイルを置かなくてもかまいません。
+
 1 つのファイルにまとめたいときは、[[機能を絞った版|Profiles]] の `npm run build` で作る束（`dist/flapp.<構成>.min.js`）を置きます。
-全部入りは `dist/flapp.full.min.js` です。
+全部入りは `dist/flapp.full.min.js` です。ビデオを含む構成では、VP6 の復号器 `dist/flapp-vp6.js` と、その LGPL の本文
+`dist/LGPL-2.1-or-later.txt` も、束と同じ場所に置きます（VP6 を配らないときは、どちらも置かなくてかまいません）。
+
+```
+flapp/
+  flapp.full.min.js        MIT
+  flapp-vp6.js             LGPL 2.1 以降（VP6 を映すときだけ読み込む）
+  LGPL-2.1-or-later.txt
+```
 
 # テスト
 

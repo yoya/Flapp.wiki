@@ -18,6 +18,7 @@ const movie = await Movie.load(bytes, {
   audio,
   rasterize: renderer.rasterizer(),
   decodeImage,
+  vp6: () => import('./src/video/vp6.js').then((m) => m.VP6Decoder), // VP6 の復号器（LGPL。VP6 を映すときだけ読み込む）
 });
 await renderer.prepare(movie);           // JPEG などのビットマップを復号する
 canvas.addEventListener('pointerdown', () => audio.resume()); // ブラウザは利用者の操作があるまで音を出さない
@@ -59,6 +60,7 @@ for (let i = 0; i < 100; i++) movie.advance();
 | `media` | なし | `(url) => Uint8Array \| Promise \| null`。`NetStream.play(url)` の FLV を返す。省略すると、どの URL も見つからない扱い |
 | `audio` | なし | 音の出力（`WebAudioOutput` など）。省略すると音は出ない（鳴っている位置や終わりの通知は動く） |
 | `video` | なし | H.264 の復号（`WebCodecsVideo`）。省略すると H.264 の FLV は映らない |
+| `vp6` | なし | `() => VP6Decoder \| Promise<VP6Decoder> \| null`。VP6 の復号器のクラスを返す関数。VP6 のビデオを映すときに 1 回だけ呼ぶ。省略すると VP6 は映らない（警告を残す） |
 | `rasterize` | なし | 表示オブジェクトを画像にする関数（`CanvasRenderer.rasterizer()`）。AS3 の `BitmapData.draw` に使う |
 | `decodeImage` | なし | `({ bytes, type }) => Promise<{ width, height, rgba }>`。スクリプトが画素を読む JPEG / PNG / GIF に使う |
 | `language` | `'en'` | `System.capabilities.language` の値 |
@@ -122,6 +124,23 @@ handle.ready / handle.push({ key, time, data }) / handle.image(time) / handle.re
 ブラウザ用の実装は `src/video/webcodecs.js` の `WebCodecsVideo`（`WebCodecsVideo.supported` で使えるかが分かります）。
 H.263・Screen Video・VP6 は Flapp が自分で復号するので、これは要りません。
 
+## VP6 の復号器（`vp6`）
+
+VP6 の復号器（`src/video/vp6.js` の `VP6Decoder`）は LGPL なので、プレイヤーの本体は取り込みません。ホストが、読み込む関数を渡します。
+
+```js
+const movie = await Movie.load(bytes, {
+  vp6: () => import('./src/video/vp6.js').then((m) => m.VP6Decoder),
+});
+```
+
+ * プレイヤーがこの関数を呼ぶのは、VP6 のビデオを映すときに 1 回だけです（VP6 を使わない SWF では呼びません）。
+ * クラスをそのまま返しても、Promise で返してもかまいません。Node.js なら `vp6: () => VP6Decoder` でも動きます。
+ * 埋め込みの VP6 があれば、`Movie.load` はこの読み込みを待ってから返します。
+ * 渡さない、`null` を返す、読み込みに失敗する、のどれでも、VP6 のビデオだけを映さずに再生を続けます（警告を 1 回残します）。
+
+ブラウザ用には、`web/flapp.js` の `loadVP6`（VP6 を置かない構成では `null`）があります。
+
 # `Movie` のメンバー
 
 | 名前 | 意味 |
@@ -176,6 +195,7 @@ H.263・Screen Video・VP6 は Flapp が自分で復号するので、これは�
 | `embed(target, src, options)` | `<flapp-player>` を作って置く |
 | `trustedHttp(base, trace, policy)` | 信用する SWF の `network` と `media` を作る |
 | `trustedStorage(id, limit)` | 信用する SWF の `storage`（localStorage）を作る |
+| `loadVP6` | VP6 の復号器を読み込む関数（`vp6` オプション）。VP6 を置かない構成の束では `null` |
 | `loopbackOrigin(text)` | localhost の http の起点なら、その origin（`redirect-to` の判定） |
 | `attachInput(canvas, getMovie, after)` | キー・IME・クリップボード・ホイールを、ムービーへつなぐ |
 | `sendKey(movie, event)` | `keydown` をムービーへ伝える |
