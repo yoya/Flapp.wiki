@@ -2,7 +2,10 @@
 
 リリースの詳細は https://github.com/yoya/Flapp/releases にあります。
 
-# 次の版（未リリース）
+# 1.3.0（2026-11-22）
+
+再生の動きは変わりません。束ねた版で VP6 のビデオを映すには、`dist/flapp-vp6.js` を束の横に置く必要があります。`Movie.load` を直接使うときは `vp6` オプションが要ります。
+構成 `flashlite-1.1`・`flashplayer-12` は無くなりました（中身が同じ `flashlite-2`・`full` を使ってください）。
 
  * **ライセンス**: MIT ライセンスにしました（`LICENSE`）。VP6 の復号器（`src/video/vp6.js`）と `tools/mkvp6.js` は、これまでどおり LGPL 2.1 以降です。
  * **VP6 の復号器を別のファイルに**: 本体は VP6 の復号器を取り込まず、VP6 のビデオを映すときにだけ読み込みます。束ねた版は `dist/flapp-vp6.js` を束の横に置き、
