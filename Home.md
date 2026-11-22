@@ -19,7 +19,7 @@ Flapp は、Claude Code に Flash の仕様書（SWF File Format Specification v
  * **ビデオ**: 埋め込みのビデオと FLV（Sorenson H.263、Screen Video、VP6、アルファ付き VP6。ブラウザでは H.264 も）
  * **入力**: マウス、キーボード、タッチ（スマートフォン）
  * **安全**: SWF は、既定では信用できない入力として扱います。通信もページの移動もしません。→ [[安全の方針|Security]]
- * **機能を絞った版**: 使わない機能を外して、読み込む JavaScript を小さくできます（Flash Lite 1.1 / 2 / 4、Flash Player 8 / 12 相当など）。→ [[機能を絞った版|Profiles]]
+ * **機能を絞った版**: 使わない機能を外して、読み込む JavaScript を小さくできます（Flash Lite 1.1 / 2.0 / 4、Flash Player 8 相当など）。→ [[機能を絞った版|Profiles]]
  * **SWF インスペクタ**: SWF の中身を表にするページと、コマンド（`tools/swfdump.js`）。→ [[SWF インスペクタ|Inspector]]
 
 # かんたんな例

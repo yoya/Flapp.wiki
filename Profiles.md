@@ -7,11 +7,9 @@
 | 構成 | 外すもの | 何に当たるか | 大きさ | gzip |
 |---|---|---|---|---|
 | `full` | なし | 最新の Flash Player 相当 | 510 KB | 177 KB |
-| `flashplayer-12` | なし | Flash Player 12 相当（Flapp が実装している範囲では `full` と同じ） | 510 KB | 177 KB |
 | `flashplayer-8` | ActionScript 3、LZMA、H.264 | Flash Player 8 相当（AS1/2、フィルタ、BitmapData、H.263・VP6） | 286 KB | 102 KB |
 | `flashlite-4` | LZMA | Flash Lite 4 相当（Flash Player 10 が元。AS3 あり） | 508 KB | 176 KB |
-| `flashlite-2` | ActionScript 3、ビデオ、LZMA、フィルタ・`flash.geom`・`BitmapData` | Flash Lite 2 相当（Flash Player 7 が元。AS1/2） | 229 KB | 81 KB |
-| `flashlite-1.1` | `flashlite-2` と同じ | Flash Lite 1.1 相当（SWF 4 のタグと、SWF 5 相当までのスクリプト） | 229 KB | 81 KB |
+| `flashlite-2` | ActionScript 3、ビデオ、LZMA、フィルタ・`flash.geom`・`BitmapData` | Flash Lite 1.1 / 2.0 相当（2.0 は Flash Player 7 が元で AS1/2。1.1 は SWF 4 のタグと、SWF 5 相当までのスクリプト） | 229 KB | 81 KB |
 | `no-video` | ビデオ | | 488 KB | 169 KB |
 | `no-avm2` | ActionScript 3 | | 289 KB | 104 KB |
 | `no-avm2-no-video` | ActionScript 3、ビデオ | | 267 KB | 95 KB |
@@ -24,8 +22,9 @@
 
  * Flash Lite と Flash Player の版ごとの構成は、「その版に無い機能を外したもの」です（Flapp が実装している範囲で）。その版のプレイヤーの細かな挙動まで
    再現するものではありません。Flash Lite の実機とは照合していません。
- * `flashlite-1.1` と `flashlite-2` は、同じモジュールです。Flash Lite 1.1 の SWF は SWF 4 のタグですが、スクリプトは SWF 5 相当の命令まで解釈できる必要があり、
+ * `flashlite-2` は Flash Lite 1.1 と 2.0 の両方に使えます。Flash Lite 1.1 の SWF は SWF 4 のタグですが、スクリプトは SWF 5 相当の命令まで解釈できる必要があり、
    Flapp の AVM1 は、命令を SWF のバージョンで制限しないので、そのまま動きます。
+ * Flash Player 12 相当の構成はありません。Flapp が実装している範囲では `full` と同じです。
  * Flash Lite の FSCommand2 は、どの構成でも `flash-lite` 属性で使えます（→ [[使い方|Usage]]）。
 
 # 作る

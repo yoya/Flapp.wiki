@@ -10,6 +10,7 @@
    （渡さなければ、VP6 のビデオは映らず、警告が出ます）。→ [[機能を絞った版|Profiles]]、[[API]]
  * **`tools/swfdump.js -D`**（`--full`）: シェイプのレコード、スタイル、行列と色変換、配置、ボタン、フォントの字形と文字コード、テキストのレコード、
    AVM1 のアクションと AVM2 の ABC の逆アセンブル、音とビデオの頭など、入れ子の項目まで出します。→ [SWF インスペクタ](https://github.com/yoya/Flapp/wiki/Inspector)
+ * **構成の整理**: 中身が同じ構成を 1 つにしました。`flashlite-1.1` は `flashlite-2`（Flash Lite 1.1 / 2.0）に、`flashplayer-12` は `full` にまとめています。→ [[機能を絞った版|Profiles]]
 
 # 1.2.0（2026-11-21）
 
