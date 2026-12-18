@@ -10,7 +10,7 @@ Flapp のテストは、**実機の出力を答えにする**のが基本です�
 npm test          # node --test
 ```
 
-Node.js だけで動きます（描画はしません。trace、表示リストの状態、復号の結果などを比べます）。1.3.0 の時点で 410 件です。
+Node.js だけで動きます（描画はしません。trace、表示リストの状態、復号の結果などを比べます）。1.4.0 の時点で 426 件です。
 
 # 中身
 
@@ -30,6 +30,7 @@ Node.js だけで動きます（描画はしません。trace、表示リスト�
 | `profiles.test.js` | 機能を絞った版。構成ごとに全部のテスト用の SWF を動かす（→ [機能を絞った版](https://github.com/yoya/Flapp/wiki/Profiles)） |
 | `inspect.test.js`・`swfdump.test.js`・`dump.test.js` | SWF インスペクタ |
 | `fixtures.test.js` | コミット済みのテスト用の SWF が生成器の出力と一致し、実機の期待値が揃っていること |
+| `samples.test.js` | 再生ページと解析ページのサンプル（`web/samples/`）。一覧の形、元の SWF か `tools/mksamples.js` の出力と一致すること、警告なしで読めること |
 
 # テスト用の素材
 
