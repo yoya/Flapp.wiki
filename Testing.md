@@ -10,7 +10,7 @@ Flapp のテストは、**実機の出力を答えにする**のが基本です�
 npm test          # node --test
 ```
 
-Node.js だけで動きます（描画はしません。trace、表示リストの状態、復号の結果などを比べます）。1.4.0 の時点で 426 件です。
+Node.js だけで動きます（描画はしません。trace、表示リストの状態、復号の結果などを比べます）。1.4.1 の時点で 426 件です。
 
 # 中身
 
@@ -42,7 +42,7 @@ Node.js だけで動きます（描画はしません。trace、表示リスト�
 | `tools/mkfixtures.js` | 図形・表示リスト・アクション・音・ビデオなどの SWF を、仕様書どおりにバイト列で組む | `npm run fixtures` |
 | `test/expected/*.trace.txt` | 実機の trace（190） | `npm run oracle` |
 | `test/expected/*.png` | 実機の画面（124） | `npm run oracle` |
-| `tools/assets/` | 音とビデオの素材と、ffmpeg で復号した答え | `tools/mkfixtures.js` の冒頭、`tools/mkvp6.js` |
+| `tools/assets/` | 音とビデオの素材と、ffmpeg で復号した答え | `tools/mkfixtures.js` と `tools/mksamples.js`、`tools/mkvp6.js` |
 
  * `mkas.js`・`mkas3.js` は、FFDec（JPEXS Free Flash Decompiler）の取り込み機能でコンパイルします（Java と FFDec が要る。場所は環境変数 `FFDEC_CLI`）。
    ソースの先頭のコメントで、SWF のバージョン・ステージの大きさ・スプライトなどを指定できます（書き方は各ファイルの冒頭）。

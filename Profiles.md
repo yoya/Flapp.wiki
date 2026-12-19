@@ -16,7 +16,7 @@
 | `as3-only` | ActionScript 1 / 2 | | 417 KB | 147 KB |
 | `animation-only` | ActionScript 1 / 2 / 3、ビデオ | スクリプトとビデオ抜き（アニメーションだけ） | 155 KB | 57 KB |
 
-大きさは 1.4.0 の時点です。束ねない `web/flapp.js` は、74 ファイルで 1,156 KB（gzip で 394 KB）です。
+大きさは 1.4.1 の時点です。束ねない `web/flapp.js` は、74 ファイルで 1,156 KB（gzip で 394 KB）です。
 
 ビデオを含む構成でも、VP6 の復号器は束に入りません。`dist/flapp-vp6.js`（66 KB、gzip で 19 KB）として別に置き、VP6 のビデオを映すときにだけ読み込みます（下の「VP6 の復号器」）。
 
@@ -41,8 +41,8 @@ node tools/build.js flashlite-2  # 構成を選んで作る
 この束には入っていないことも書きます。
 
 ```
-/* Flapp 1.4.0 (flashlite-2: without avm2, video, lzma, flash8). Copyright (c) 2026 Yoshihiro Yamazaki. MIT License. */
-/* Flapp 1.4.0 (full). Copyright (c) 2026 Yoshihiro Yamazaki. MIT License. VP6 video is decoded by flapp-vp6.js, a separate file under LGPL-2.1-or-later (not included in this file). */
+/* Flapp 1.4.1 (flashlite-2: without avm2, video, lzma, flash8). Copyright (c) 2026 Yoshihiro Yamazaki. MIT License. */
+/* Flapp 1.4.1 (full). Copyright (c) 2026 Yoshihiro Yamazaki. MIT License. VP6 video is decoded by flapp-vp6.js, a separate file under LGPL-2.1-or-later (not included in this file). */
 ```
 
 ビデオを含む構成を作ったときは、束の横に `dist/flapp-vp6.js` と `dist/LGPL-2.1-or-later.txt` も置きます。
