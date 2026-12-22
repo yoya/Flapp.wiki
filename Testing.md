@@ -1,8 +1,8 @@
 [[Home]] > テスト
 
 Flapp のテストは、**実機の出力を答えにする**のが基本です。同じ SWF を実機（Adobe Animate に付いている Flash Player のデバッガ版 35.0.0.60）で
-再生して取った `trace()` の出力と画面を `test/expected/` にコミットしておき、Flapp の出力と比べます。
-実機の出力はコミットしてあるので、テストを走らせるだけなら実機は要りません。
+再生して取った `trace()` の出力を `test/expected/` にコミットしておき、Flapp の出力と比べます（画面は、手元で撮って比べます）。
+実機の trace はコミットしてあるので、テストを走らせるだけなら実機は要りません。
 
 # 走らせる
 
@@ -10,7 +10,7 @@ Flapp のテストは、**実機の出力を答えにする**のが基本です�
 npm test          # node --test
 ```
 
-Node.js だけで動きます（描画はしません。trace、表示リストの状態、復号の結果などを比べます）。2.2.0 の時点で 555 件です。
+Node.js だけで動きます（描画はしません。trace、表示リストの状態、復号の結果などを比べます）。2.2.0 の時点で 555 件、今の main で 556 件です。
 
 # 中身
 
@@ -26,9 +26,10 @@ Node.js だけで動きます（描画はしません。trace、表示リスト�
 | `sound.test.js` | 音のタグ、復号（ADPCM は ffmpeg の復号結果と比べる）、鳴らす時機 |
 | `video.test.js` | H.263・Screen Video・VP6 の復号（ffmpeg で復号した結果と比べる）、埋め込みのビデオ、FLV |
 | `netlocal.test.js` | 通信で送る中身（メソッド、URL、Content-Type、ヘッダ、本文）。実機が送った内容と照らした値 |
-| `view.test.js` | ステージの置き方（`scaleMode`・`align`）、全画面の出入り、全画面でのキーの制限 |
+| `view.test.js` | ステージの置き方（`scaleMode`・`align`）、枠の大きさと合わせ方、全画面の出入り、全画面でのキーの制限、線の太さの丸め方 |
+| `outline.test.js`・`nearest.test.js` | 図形と線の輪郭、補間しないビットマップの色の引き方 |
 | `shared.test.js` | SharedObject の保存と読み戻し |
-| `web.test.js` | 埋め込み（`web/flapp.js`）の、信用する SWF の通信と保存の決まり、`<flapp-player>` のストリーミング再生と全画面 |
+| `web.test.js` | 埋め込み（`web/flapp.js`）の、信用する SWF の通信と保存の決まり、`<flapp-player>` のストリーミング再生、枠の大きさ、全画面 |
 | `profiles.test.js` | 機能を絞った版。構成ごとに全部のテスト用の SWF を動かす（→ [機能を絞った版](https://github.com/yoya/Flapp/wiki/Profiles)） |
 | `inspect.test.js`・`swfdump.test.js`・`dump.test.js` | SWF インスペクタ |
 | `fixtures.test.js` | コミット済みのテスト用の SWF が生成器の出力と一致し、実機の期待値が揃っていること |
@@ -38,13 +39,13 @@ Node.js だけで動きます（描画はしません。trace、表示リスト�
 
 | 場所 | 中身 | 作り方 |
 |---|---|---|
-| `test/fixtures/*.swf` | テスト用の SWF（242 本） | 下の 3 つ |
-| `test/as/*.as` | ActionScript 1 / 2 のソース（84 本） | `node tools/mkas.js` で `as-*.swf` に |
-| `test/as3/*.as` | ActionScript 3 のソース（99 本） | `node tools/mkas3.js` で `as3-*.swf` に |
+| `test/fixtures/*.swf` | テスト用の SWF（244 本） | 下の 3 つ |
+| `test/as/*.as` | ActionScript 1 / 2 のソース（85 本） | `node tools/mkas.js` で `as-*.swf` に |
+| `test/as3/*.as` | ActionScript 3 のソース（100 本） | `node tools/mkas3.js` で `as3-*.swf` に |
 | `tools/mkfixtures.js` | 図形・表示リスト・アクション・音・ビデオなどの SWF を、仕様書どおりにバイト列で組む | `npm run fixtures` |
-| `test/expected/*.trace.txt` | 実機の trace（225） | `npm run oracle` |
+| `test/expected/*.trace.txt` | 実機の trace（227） | `npm run oracle` |
 | `test/expected/*.drip.txt` | 少しずつ送った SWF の、実機の trace（23） | localhost のサーバから、1 フレームずつ間を空けて送って取る |
-| `test/expected/*.png` | 実機の画面（124） | `npm run oracle` |
+| `test/expected/*.png` | 実機の画面（git の対象外。手元で撮る） | `npm run oracle` |
 | `tools/assets/` | 音とビデオの素材と、ffmpeg で復号した答え | `tools/mkfixtures.js` と `tools/mksamples.js`、`tools/mkvp6.js` |
 
  * `mkas.js`・`mkas3.js` は、FFDec（JPEXS Free Flash Decompiler）の取り込み機能でコンパイルします（Java と FFDec が要る。場所は環境変数 `FFDEC_CLI`）。
@@ -91,5 +92,5 @@ trace を `<名前>.input.trace.txt` に保存します。合成した入力を�
 
 ## 実物の SWF
 
-テスト用の SWF のほかに、手元の SWF 群（リリースの検証では 9,141 本）を前の版と今の版で再生して、trace・警告・エラー・通信の要求が変わっていないかを比べています。
+テスト用の SWF のほかに、手元の SWF 群（2.2.0 の検証では 1,570 本）を前の版と今の版で再生して、trace・警告・エラー・通信の要求が変わっていないかを比べています。
 このときも、通信はすべて localhost の受信サーバに閉じています。

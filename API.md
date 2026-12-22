@@ -65,7 +65,7 @@ for (let i = 0; i < 100; i++) movie.advance();
 | `decodeImage` | なし | `({ bytes, type }) => Promise<{ width, height, rgba }>`。スクリプトが画素を読む JPEG / PNG / GIF に使う |
 | `language` | `'en'` | `System.capabilities.language` の値 |
 | `encoding` | `'windows-1252'` | SWF 5 以前の文字列の文字コード（`TextDecoder` が受け付ける名前） |
-| `viewport` | `null` | ステージを映す枠の大きさ `{ width, height, ratio }`（px）。`null` ならステージと同じ。後から変えるときは `setViewport` |
+| `viewport` | `null` | ステージを映す枠の大きさ `{ width, height, ratio }`（px）。`null` ならステージと同じ。`fit`（`setFullscreenFit` と同じ値）も入れると、全画面でない間の合わせ方を、スクリプトの `scaleMode` より優先して決める（2.2.0 より後）。後から変えるときは `setViewport` |
 | `scaleMode` | `'showAll'` | 枠への合わせ方の初期値（`'showAll'`・`'noBorder'`・`'exactFit'`・`'noScale'`）。スクリプトが変えられる |
 | `align` | `''` | 揃える辺の初期値（`T`・`B`・`L`・`R` の組み合わせ。省略すると中央）。スクリプトが変えられる |
 | `matchPlayer` | `false` | 見た目を実機に寄せる（回転・傾き・裏返しをした端末のフォントの文字欄と、インターレースの VP6 を映さない。整数倍に置いた埋め込みの H.263 / VP6 を、横方向に右隣の画素と混ぜる） |
@@ -180,7 +180,7 @@ const movie = await Movie.load(bytes, {
 | `hoverButton` | マウスがボタンの上にあるか（カーソルの形に使う） |
 | `displayState` | `'normal'`、`'fullScreen'`、`'fullScreenInteractive'` |
 | `setFullscreen(on, viewport)` | 全画面に入った（`viewport` は `{ width, height, ratio }`、px）か、出たことを伝える |
-| `setViewport(viewport)` | 表示領域の大きさを伝える（`null` ならステージと同じ） |
+| `setViewport(viewport)` | 表示領域の大きさ `{ width, height, ratio, fit }` を伝える（`null` ならステージと同じ。`fit` は省略できる） |
 | `setFullscreenFit(fit)` | 全画面での合わせ方。`'showAll'`、`'noBorder'`、`'exactFit'`、`null`（SWF に任せる） |
 | `acceptInteractive()` | `fullScreenInteractive` で、利用者がキー入力を許したことを伝える |
 | `toStage(x, y)` | 表示領域の位置（px）を、ステージの座標（twips）にする |

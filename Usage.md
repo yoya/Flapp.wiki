@@ -23,6 +23,8 @@ npm run serve
    切り替えると、最初から読み直します。
  * 「全画面」のボタンで画面いっぱいに映せます。縦横の比が合わないときの合わせ方は、一覧か、全画面の中のボタンで選べます（FLV は、いつも全体を収めます）。
    SWF 自身が全画面にするのは、「allowFullScreen」をオンにしたときだけです。携帯の SWF では、「携帯の SWF」もオンにします。
+ * 「ブラウザの枠いっぱい」のボタンでは、端末の全画面にせずに、ブラウザの表示領域いっぱいに映します（2.2.0 より後）。Esc か右上の × で戻ります。
+   合わせ方も、右上のボタンで選べます（FLV は、いつも全体を収めます）。ボタンは、操作が 3 秒なければ隠れます。全画面と違って、キーは制限しません。
 
 URL のパラメータ:
 
@@ -59,12 +61,13 @@ Flash の `<embed>` の代わりです。大きさは SWF のステージの大�
 | `streaming` | 全部届くのを待たずに、届いた分から再生する（下の「届いた分からの再生」） |
 | `allowFullScreen` | `"true"` なら、SWF のスクリプトが、利用者の操作の直後に全画面にするのを許す（下の「全画面」） |
 | `allowFullScreenInteractive` | `allowFullScreen` に加えて `"true"` にすると、文字も打てる全画面（`fullScreenInteractive`）も許す |
-| `scale`、`salign` | CSS で決めた枠への、ステージの置き方。`scale` は `showall`（既定）、`noborder`、`exactfit`、`noscale`。`salign` は寄せる辺で、`t`・`b`・`l`・`r` の組み合わせ |
+| `scale`、`salign` | CSS で決めた枠への、ステージの置き方。`scale` は `showall`（既定）、`noborder`、`exactfit`、`noscale`。`salign` は寄せる辺で、`t`・`b`・`l`・`r` の組み合わせ（下の「枠いっぱいの表示」） |
+| `box-fit` | CSS で決めた枠での合わせ方を、SWF に任せずに決める。値は `fullscreen-fit` と同じ（2.2.0 より後） |
 | `fullscreen-fit` | 全画面で縦横の比が合わないときの合わせ方。`contain`、`cover`、`fill`（下の「全画面」） |
 | `flash-lite` | FSCommand2 を Flash Lite として実行する（下の「Flash Lite の FSCommand2」） |
 
 `src` を変えると読み直します。ほかの属性を変えると、同じ SWF を最初から読み直します（`streaming` のときは、サーバから取り直します）。
-全画面の 3 つの属性は、読み直さずに効きます。
+全画面の 3 つの属性と `box-fit` は、読み直さずに効きます。
 
 ## プロパティ・メソッド
 
@@ -117,6 +120,19 @@ const player = embed(document.body, 'movie.swf', { trust: false });
  * スクリプトが読み込む SWF（`loadMovie`、`MovieClipLoader`、`Loader`）は、`streaming` を付けなくても、届いた分から再生します（`trust` を付けたとき）。
    画像は、全部届いてから表示します。
 
+## 枠いっぱいの表示
+
+```html
+<flapp-player src="movie.swf" style="display: block; width: 100%; height: 100vh"></flapp-player>
+```
+
+ * 幅と高さの**両方**を CSS で決めると、その枠がステージの表示領域になります。片方だけのときは、ステージの大きさのまま映します。
+ * 全画面とは別のものです。`displayState` は `normal` のままで、許可の属性は要らず、キーも制限しません。
+ * `scale` と `salign` は、置き方の初期値です。SWF のスクリプトが、`Stage.scaleMode` と `Stage.align` で変えられます。
+ * `box-fit`（`contain`・`cover`・`fill`）を付けると、SWF の指定より優先し、いつも中央に置きます。このとき `noScale` の SWF にも、`stageWidth` などは
+   元のステージの大きさを返します。
+ * 枠の大きさが変わると、`noScale` の SWF には `resize`（AS2 は `onResize`）が届きます（`box-fit` を付けたときを除く）。
+
 ## 全画面
 
 ```html
@@ -161,7 +177,7 @@ const player = embed(document.body, 'movie.swf', { trust: false });
 できないこと: マウスを乗せるだけの動き（ホバー）、2 本以上の指での操作（最初の 1 本だけを使います）、右クリックのメニュー。
 キーで操作する SWF には、外付けのキーボードが要ります。
 
-確認は、パソコンのブラウザをスマートフォンの画面の大きさ・タッチ入力にして行いました。実機では、まだ確かめていません。
+確認は、パソコンのブラウザをスマートフォンの画面の大きさ・タッチ入力にしたものと、iOS シミュレータで行いました。実機では、まだ確かめていません。
 
 # Flash Lite の FSCommand2
 
