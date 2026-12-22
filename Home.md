@@ -51,7 +51,7 @@ npm run serve
 | [タグ](https://github.com/yoya/Flapp/wiki/Tags) | SWF のタグごとの対応 |
 | [テスト](https://github.com/yoya/Flapp/wiki/Testing) | テストと、実機との照合のしかた |
 | [既知の問題](https://github.com/yoya/Flapp/wiki/Known-Issues) | 未対応のもの、実機と違うところ |
-| [FAQ](https://github.com/yoya/Flapp/wiki/FAQ) | よくある質問 |
+| [FAQ](https://github.com/yoya/Flapp/wiki/FAQ) | よくある質問（埋め込み、大きさと全画面、表示、音と入力、警告の意味） |
 | [変更履歴](https://github.com/yoya/Flapp/wiki/ChangeLog) | リリースの履歴 |
 | [資料](https://github.com/yoya/Flapp/wiki/SWF) | 仕様書、関連プロジェクト |
 
