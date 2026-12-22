@@ -10,7 +10,7 @@ Flapp のテストは、**実機の出力を答えにする**のが基本です�
 npm test          # node --test
 ```
 
-Node.js だけで動きます（描画はしません。trace、表示リストの状態、復号の結果などを比べます）。2.0.0 の時点で 501 件です。
+Node.js だけで動きます（描画はしません。trace、表示リストの状態、復号の結果などを比べます）。2.1.0 の時点で 537 件です。
 
 # 中身
 
@@ -26,8 +26,9 @@ Node.js だけで動きます（描画はしません。trace、表示リスト�
 | `sound.test.js` | 音のタグ、復号（ADPCM は ffmpeg の復号結果と比べる）、鳴らす時機 |
 | `video.test.js` | H.263・Screen Video・VP6 の復号（ffmpeg で復号した結果と比べる）、埋め込みのビデオ、FLV |
 | `netlocal.test.js` | 通信で送る中身（メソッド、URL、Content-Type、ヘッダ、本文）。実機が送った内容と照らした値 |
+| `view.test.js` | ステージの置き方（`scaleMode`・`align`）、全画面の出入り、全画面でのキーの制限 |
 | `shared.test.js` | SharedObject の保存と読み戻し |
-| `web.test.js` | 埋め込み（`web/flapp.js`）の、信用する SWF の通信と保存の決まり |
+| `web.test.js` | 埋め込み（`web/flapp.js`）の、信用する SWF の通信と保存の決まり、`<flapp-player>` のストリーミング再生と全画面 |
 | `profiles.test.js` | 機能を絞った版。構成ごとに全部のテスト用の SWF を動かす（→ [機能を絞った版](https://github.com/yoya/Flapp/wiki/Profiles)） |
 | `inspect.test.js`・`swfdump.test.js`・`dump.test.js` | SWF インスペクタ |
 | `fixtures.test.js` | コミット済みのテスト用の SWF が生成器の出力と一致し、実機の期待値が揃っていること |
@@ -37,12 +38,12 @@ Node.js だけで動きます（描画はしません。trace、表示リスト�
 
 | 場所 | 中身 | 作り方 |
 |---|---|---|
-| `test/fixtures/*.swf` | テスト用の SWF（229 本） | 下の 3 つ |
-| `test/as/*.as` | ActionScript 1 / 2 のソース（79 本） | `node tools/mkas.js` で `as-*.swf` に |
-| `test/as3/*.as` | ActionScript 3 のソース（91 本） | `node tools/mkas3.js` で `as3-*.swf` に |
+| `test/fixtures/*.swf` | テスト用の SWF（242 本） | 下の 3 つ |
+| `test/as/*.as` | ActionScript 1 / 2 のソース（84 本） | `node tools/mkas.js` で `as-*.swf` に |
+| `test/as3/*.as` | ActionScript 3 のソース（99 本） | `node tools/mkas3.js` で `as3-*.swf` に |
 | `tools/mkfixtures.js` | 図形・表示リスト・アクション・音・ビデオなどの SWF を、仕様書どおりにバイト列で組む | `npm run fixtures` |
-| `test/expected/*.trace.txt` | 実機の trace（215） | `npm run oracle` |
-| `test/expected/*.drip.txt` | 少しずつ送った SWF の、実機の trace（18） | localhost のサーバから、1 フレームずつ間を空けて送って取る |
+| `test/expected/*.trace.txt` | 実機の trace（225） | `npm run oracle` |
+| `test/expected/*.drip.txt` | 少しずつ送った SWF の、実機の trace（23） | localhost のサーバから、1 フレームずつ間を空けて送って取る |
 | `test/expected/*.png` | 実機の画面（124） | `npm run oracle` |
 | `tools/assets/` | 音とビデオの素材と、ffmpeg で復号した答え | `tools/mkfixtures.js` と `tools/mksamples.js`、`tools/mkvp6.js` |
 

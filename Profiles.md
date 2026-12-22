@@ -6,17 +6,17 @@
 
 | 構成 | 外すもの | 何に当たるか | 大きさ | gzip |
 |---|---|---|---|---|
-| `full` | なし | 最新の Flash Player 相当 | 523 KB | 182 KB |
-| `flashplayer-8` | ActionScript 3、LZMA、H.264 | Flash Player 8 相当（AS1/2、フィルタ、BitmapData、H.263・VP6） | 298 KB | 107 KB |
-| `flashlite-4` | LZMA | Flash Lite 4 相当（Flash Player 10 が元。AS3 あり） | 521 KB | 181 KB |
-| `flashlite-2` | ActionScript 3、ビデオ、LZMA、フィルタ・`flash.geom`・`BitmapData` | Flash Lite 1.1 / 2.0 相当（2.0 は Flash Player 7 が元で AS1/2。1.1 は SWF 4 のタグと、SWF 5 相当までのスクリプト） | 242 KB | 85 KB |
-| `no-video` | ビデオ | | 501 KB | 173 KB |
-| `no-avm2` | ActionScript 3 | | 302 KB | 108 KB |
-| `no-avm2-no-video` | ActionScript 3、ビデオ | | 280 KB | 100 KB |
-| `as3-only` | ActionScript 1 / 2 | | 429 KB | 151 KB |
-| `animation-only` | ActionScript 1 / 2 / 3、ビデオ | スクリプトとビデオ抜き（アニメーションだけ） | 166 KB | 61 KB |
+| `full` | なし | 最新の Flash Player 相当 | 542 KB | 188 KB |
+| `flashplayer-8` | ActionScript 3、LZMA、H.264 | Flash Player 8 相当（AS1/2、フィルタ、BitmapData、H.263・VP6） | 315 KB | 112 KB |
+| `flashlite-4` | LZMA | Flash Lite 4 相当（Flash Player 10 が元。AS3 あり） | 539 KB | 187 KB |
+| `flashlite-2` | ActionScript 3、ビデオ、LZMA、フィルタ・`flash.geom`・`BitmapData` | Flash Lite 1.1 / 2.0 相当（2.0 は Flash Player 7 が元で AS1/2。1.1 は SWF 4 のタグと、SWF 5 相当までのスクリプト） | 259 KB | 91 KB |
+| `no-video` | ビデオ | | 520 KB | 180 KB |
+| `no-avm2` | ActionScript 3 | | 319 KB | 114 KB |
+| `no-avm2-no-video` | ActionScript 3、ビデオ | | 297 KB | 106 KB |
+| `as3-only` | ActionScript 1 / 2 | | 447 KB | 157 KB |
+| `animation-only` | ActionScript 1 / 2 / 3、ビデオ | スクリプトとビデオ抜き（アニメーションだけ） | 182 KB | 66 KB |
 
-大きさは 2.0.0 の時点です。束ねない `web/flapp.js` は、75 ファイルで 1,198 KB（gzip で 408 KB）です。
+大きさは 2.1.0 の時点です。束ねない `web/flapp.js` は、76 ファイルで 1,247 KB（gzip で 423 KB）です。
 
 ビデオを含む構成でも、VP6 の復号器は束に入りません。`dist/flapp-vp6.js`（66 KB、gzip で 19 KB）として別に置き、VP6 のビデオを映すときにだけ読み込みます（下の「VP6 の復号器」）。
 
@@ -41,8 +41,8 @@ node tools/build.js flashlite-2  # 構成を選んで作る
 この束には入っていないことも書きます。
 
 ```
-/* Flapp 2.0.0 (flashlite-2: without avm2, video, lzma, flash8). Copyright (c) 2026 Yoshihiro Yamazaki. MIT License. */
-/* Flapp 2.0.0 (full). Copyright (c) 2026 Yoshihiro Yamazaki. MIT License. VP6 video is decoded by flapp-vp6.js, a separate file under LGPL-2.1-or-later (not included in this file). */
+/* Flapp 2.1.0 (flashlite-2: without avm2, video, lzma, flash8). Copyright (c) 2026 Yoshihiro Yamazaki. MIT License. */
+/* Flapp 2.1.0 (full). Copyright (c) 2026 Yoshihiro Yamazaki. MIT License. VP6 video is decoded by flapp-vp6.js, a separate file under LGPL-2.1-or-later (not included in this file). */
 ```
 
 ビデオを含む構成を作ったときは、束の横に `dist/flapp-vp6.js` と `dist/LGPL-2.1-or-later.txt` も置きます。

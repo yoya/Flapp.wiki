@@ -42,11 +42,12 @@ SWF 5 以前の文字列は、作った環境の文字コードで入ってい�
 
 ### ファイルを小さくしたい
 
-使わない機能を外した版を作れます（スクリプトとビデオを外すと gzip で 61 KB）。→ [[機能を絞った版|Profiles]]
+使わない機能を外した版を作れます（スクリプトとビデオを外すと gzip で 66 KB）。→ [[機能を絞った版|Profiles]]
 
 ### Flash Lite のコンテンツは動きますか
 
-Flash Lite 1.1 / 2 / 4 のスクリプトは、Flash Player と共通の部分が動きます。FSCommand2 は `flash-lite` 属性で、ページの側が処理します。
+Flash Lite 1.1 / 2 / 4 のスクリプトは、Flash Player と共通の部分が動きます。FSCommand2 は `flash-lite` 属性で、ページの側が処理します
+（`FullScreen` は、`allowFullScreen="true"` も付けると Flapp が全画面にします）。
 Flash Lite の実機とは照合していません。→ [[使い方|Usage]]
 
 ### ライセンスは何ですか

@@ -21,6 +21,8 @@ npm run serve
    （日本語なら Shift_JIS、韓国語なら EUC-KR、繁体字なら Big5、簡体字なら GBK、ほかは Windows-1252）。
  * 「この SWF を信用する」をオンにすると、スクリプトによるページの移動と読み込みを行います（→ [[安全の方針|Security]]）。
    切り替えると、最初から読み直します。
+ * 「全画面」のボタンで画面いっぱいに映せます。縦横の比が合わないときの合わせ方は、一覧か、全画面の中のボタンで選べます（FLV は、いつも全体を収めます）。
+   SWF 自身が全画面にするのは、「allowFullScreen」をオンにしたときだけです。携帯の SWF では、「携帯の SWF」もオンにします。
 
 URL のパラメータ:
 
@@ -39,7 +41,7 @@ URL のパラメータ:
 ```
 
 Flash の `<embed>` の代わりです。大きさは SWF のステージの大きさで、CSS で変えられます。動く例は `web/embed-demo.html`
-（`?swf=` で別の SWF、`&trust` で信用する SWF として動かす、`&streaming` で届いた分から再生する）です。
+（`?swf=` で別の SWF、`&trust` で信用する SWF として動かす、`&streaming` で届いた分から再生する、`&fullscreen` で SWF の全画面を許す、`&fit=cover` などで全画面での合わせ方を選ぶ）です。
 
 ## 属性
 
@@ -55,9 +57,13 @@ Flash の `<embed>` の代わりです。大きさは SWF のステージの大�
 | `encoding` | SWF 5 以前の文字コード。省略すると、ブラウザの言語から決める |
 | `match-player` | 実機と同じに映さないものを映さない（`?matchPlayer` と同じ） |
 | `streaming` | 全部届くのを待たずに、届いた分から再生する（下の「届いた分からの再生」） |
+| `allowFullScreen` | `"true"` なら、SWF のスクリプトが、利用者の操作の直後に全画面にするのを許す（下の「全画面」） |
+| `allowFullScreenInteractive` | `allowFullScreen` に加えて `"true"` にすると、文字も打てる全画面（`fullScreenInteractive`）も許す |
+| `fullscreen-fit` | 全画面で縦横の比が合わないときの合わせ方。`contain`、`cover`、`fill`（下の「全画面」） |
 | `flash-lite` | FSCommand2 を Flash Lite として実行する（下の「Flash Lite の FSCommand2」） |
 
 `src` を変えると読み直します。ほかの属性を変えると、同じ SWF を最初から読み直します（`streaming` のときは、サーバから取り直します）。
+全画面の 3 つの属性は、読み直さずに効きます。
 
 ## プロパティ・メソッド
 
@@ -65,6 +71,7 @@ Flash の `<embed>` の代わりです。大きさは SWF のステージの大�
 |---|---|
 | `movie` | 再生中の `Movie`（→ [API](https://github.com/yoya/Flapp/wiki/API)）。読み込む前と止めた後は `null` |
 | `load(url か bytes, { label })` | SWF を読んで、最初から再生する。文字列なら `src` に入れる |
+| `enterFullscreen()` / `exitFullscreen()` | ページの側から全画面に出入りする。`enterFullscreen()` は、クリックなどの処理の中で呼ぶ。属性は要らない |
 | `stop()` | 再生を止めて、ムービーを捨てる（SharedObject は保存する） |
 
 ## イベント
@@ -75,6 +82,7 @@ Flash の `<embed>` の代わりです。大きさは SWF のステージの大�
 | `trace` | `trace()` の文字列。信用しないときは、スクリプトが要求した URL も（`[getURL] …（信用していないので、開きも読みもしません）`） |
 | `warning` | 警告の文字列（未対応の機能など） |
 | `error` | 読めなかった理由の文字列（HTTP のエラー、壊れた SWF など） |
+| `fullscreen` | 全画面に入ったら `true`、出たら `false` |
 | `fscommand2` | `{ command, args, result, setVariable }`（`flash-lite` を付けたときだけ） |
 
 ```js
@@ -90,7 +98,7 @@ import { embed } from './flapp/web/flapp.js';
 const player = embed(document.body, 'movie.swf', { trust: false });
 ```
 
-`embed(target, src, { trust, encoding, matchPlayer, flashLite, streaming })` は、`target` の中に `<flapp-player>` を作って返します
+`embed(target, src, { trust, encoding, matchPlayer, flashLite, streaming, allowFullScreen, allowFullScreenInteractive, fullscreenFit })` は、`target` の中に `<flapp-player>` を作って返します
 （`target` が `<flapp-player>` なら、それを使います）。
 
 ## 届いた分からの再生（`streaming`）
@@ -105,7 +113,24 @@ const player = embed(document.body, 'movie.swf', { trust: false });
    ためる秒数は、スクリプトの `_soundbuftime`（AS3 は `SoundMixer.bufferTime`）で変えられます。
  * 途中で通信が切れると、`warning` のイベントを残して止まります。
  * `stop()`、要素の取り外し、別の SWF への切り替えでは、受信も止めます。
- * LZMA 圧縮（ZWS）の SWF は、全部届いてから再生を始めます。スクリプトが読み込む SWF（`loadMovie`、`Loader`）も、全部届いてから表示します。
+ * スクリプトが読み込む SWF（`loadMovie`、`MovieClipLoader`、`Loader`）は、`streaming` を付けなくても、届いた分から再生します（`trust` を付けたとき）。
+   画像は、全部届いてから表示します。
+
+## 全画面
+
+```html
+<flapp-player src="movie.swf" allowFullScreen="true" fullscreen-fit="contain"></flapp-player>
+```
+
+ * **ページから**: `enterFullscreen()` を、ボタンのクリックなどの処理の中で呼びます。属性は要りません。
+ * **SWF から**: `allowFullScreen="true"` のとき、AS3 の `stage.displayState`、AS2 の `Stage.displayState`、`fscommand("fullscreen", "true")` が、
+   プレイヤーをクリックするかキーを押してから 1 秒以内だけ効きます。
+ * **合わせ方**: `fullscreen-fit` は、`contain`（全体を収める。余白が出る）、`cover`（余白なしで、はみ出しは切る）、`fill`（比を無視して引き伸ばす）です。
+   付けると、全画面の右上に切り替えのボタンが出ます。付けなければ、SWF の `scaleMode` に従います。
+ * **キー**: 偽の画面にパスワードなどを打たせないように、全画面では、矢印・空白・Tab・Shift のほかのキーと、文字の入力を渡しません。
+   `flash-lite` のときは、Enter・0〜9・`*`・`#` も渡します（暗証番号のような数字は防げません。信用できない SWF には `allowFullScreen` を付けないでください）。
+ * **文字も打てる全画面**: `allowFullScreenInteractive="true"` も付けると、`fullScreenInteractive` に入れます。利用者が「許可」を押すと、文字も届きます。
+ * iPhone の Safari のように、要素の全画面が無いブラウザでは、ページの表示領域いっぱいに広げます。右上の × で戻ります。
 
 ## 動き
 
@@ -153,7 +178,10 @@ Flash Lite の SWF を動かすときは、`flash-lite` を付けると、FSComm
 </script>
 ```
 
- * コマンドの中身は、ページの側で決めます（Flapp が自分で実行するコマンドはありません）。
+ * `FullScreen` は、ページが結果を入れなければ、`allowFullScreen="true"` のときに Flapp が全画面にして 0 を返します（許していなければ -1）。
+   ブラウザの制限のため、次にクリックするかキーを押したときに切り替わります。利用者が抜けた後は、読み直すまで従いません。
+   Flapp に処理させたくなければ、イベントで `preventDefault()` を呼びます。
+ * ほかのコマンドの中身は、ページの側で決めます。
  * `setVariable(name, value)` は、FSCommand2 を呼んだタイムラインの変数へ書きます。
  * 結果が数値でも文字列でもなければ -1 を積みます。
  * コードからは `Movie.load` の `fscommand2` オプション、`embed()` では `flashLite: true` で使います。

@@ -67,6 +67,7 @@ for (let i = 0; i < 100; i++) movie.advance();
 | `encoding` | `'windows-1252'` | SWF 5 以前の文字列の文字コード（`TextDecoder` が受け付ける名前） |
 | `matchPlayer` | `false` | 見た目を実機に寄せる（インターレースの VP6 を映さない。整数倍に置いた埋め込みの H.263 / VP6 を、横方向に右隣の画素と混ぜる） |
 | `fscommand2` | なし | `(command, args, { setVariable }) => number \| string`。Flash Lite の FSCommand2 を実行する。省略すると読み飛ばす |
+| `fullscreen` | なし | スクリプトによる全画面を任せる `{ allowed, screen, enter, exit, allowedInteractive, restrictKeys }`。書き方は `src/player/movie.js` の `load` の説明。省略すると、何も起きない |
 
 ## `Movie.stream(source, options)`
 
@@ -91,12 +92,13 @@ const movie = await Movie.stream(res.body, { size: Number(res.headers.get('Conte
 ```js
 network: {
   navigate: ({ url, target, method, data }) => { /* getURL・navigateToURL などによる移動 */ },
-  load: async ({ url, method, data, contentType, headers }) => bytes, // 読めなければ null
+  load: async ({ url, method, data, contentType, headers, stream }) => bytes, // 読めなければ null
 }
 ```
 
  * `load` が受け持つのは、`LoadVars`・`XML`・`loadVariables`・`URLLoader` のデータ、`loadMovie`・`MovieClipLoader`・`loadMovieNum`・`Loader` の
    画像（JPEG・PNG・GIF）と SWF、`loadSound`・`Sound.load` の MP3、テキストフィールドの `<img>` の画像です。
+ * `stream` が真なら（SWF の読み込み）、バイト列の代わりに `{ body, size, status }`（`body` は `fetch` の応答の `body`）を返すと、届いた分から再生します。
  * `data` は送る本文（`Uint8Array` か `null`）、`headers` はスクリプトが足したヘッダ（`{ 名前: 値 }`）。
  * AS3 の URL は、実機と同じ規則で escape して渡します。
  * 返すのは `Uint8Array`・`ArrayBuffer`、またはその Promise。`null` を返すと、スクリプトには読み込みの失敗として伝わります。
@@ -173,6 +175,13 @@ const movie = await Movie.load(bytes, {
 | `traces` | `trace` オプションが無いときの `trace()` の出力 |
 | `requests` | スクリプトが要求した URL `{ kind, url, target, method }` |
 | `hoverButton` | マウスがボタンの上にあるか（カーソルの形に使う） |
+| `displayState` | `'normal'`、`'fullScreen'`、`'fullScreenInteractive'` |
+| `setFullscreen(on, viewport)` | 全画面に入った（`viewport` は `{ width, height, ratio }`、px）か、出たことを伝える |
+| `setViewport(viewport)` | 表示領域の大きさを伝える（`null` ならステージと同じ） |
+| `setFullscreenFit(fit)` | 全画面での合わせ方。`'showAll'`、`'noBorder'`、`'exactFit'`、`null`（SWF に任せる） |
+| `acceptInteractive()` | `fullScreenInteractive` で、利用者がキー入力を許したことを伝える |
+| `toStage(x, y)` | 表示領域の位置（px）を、ステージの座標（twips）にする |
+| `stopLoading()` | スクリプトによる読み込みの、途中の受信を止める |
 | `saveSharedObjects()` | SharedObject を保存する（ページを閉じるときに呼ぶ） |
 
 ## 入力
