@@ -31,7 +31,7 @@ URL のパラメータ:
 | `?swf=<URL>` | 同じサーバの SWF を開く（例: `?swf=../test/fixtures/button.swf`） |
 | `?trust`（`?trust=1`） | 信用する SWF として動かす。無いか `?trust=0` なら信用しない |
 | `?encoding=<名前>` | SWF 5 以前の文字コード（`shift_jis` など） |
-| `?matchPlayer` | 実機が映さないもの（インターレースの VP6）を映さない。埋め込みの H.263 / VP6 を実機と同じに混ぜて描く |
+| `?matchPlayer` | 実機が映さないもの（インターレースの VP6、回転した端末のフォントの文字欄）を映さない。埋め込みの H.263 / VP6 を実機と同じに混ぜて描く |
 
 # ページに埋め込む（`<flapp-player>`）
 
@@ -40,7 +40,7 @@ URL のパラメータ:
 <flapp-player src="movie.swf"></flapp-player>
 ```
 
-Flash の `<embed>` の代わりです。大きさは SWF のステージの大きさで、CSS で変えられます。動く例は `web/embed-demo.html`
+Flash の `<embed>` の代わりです。大きさは SWF のステージの大きさで、CSS で幅と高さの両方を決めると、その枠いっぱいに映します（`width: 100%; height: 100vh` なら、ブラウザの枠いっぱい）。動く例は `web/embed-demo.html`
 （`?swf=` で別の SWF、`&trust` で信用する SWF として動かす、`&streaming` で届いた分から再生する、`&fullscreen` で SWF の全画面を許す、`&fit=cover` などで全画面での合わせ方を選ぶ）です。
 
 ## 属性
@@ -59,6 +59,7 @@ Flash の `<embed>` の代わりです。大きさは SWF のステージの大�
 | `streaming` | 全部届くのを待たずに、届いた分から再生する（下の「届いた分からの再生」） |
 | `allowFullScreen` | `"true"` なら、SWF のスクリプトが、利用者の操作の直後に全画面にするのを許す（下の「全画面」） |
 | `allowFullScreenInteractive` | `allowFullScreen` に加えて `"true"` にすると、文字も打てる全画面（`fullScreenInteractive`）も許す |
+| `scale`、`salign` | CSS で決めた枠への、ステージの置き方。`scale` は `showall`（既定）、`noborder`、`exactfit`、`noscale`。`salign` は寄せる辺で、`t`・`b`・`l`・`r` の組み合わせ |
 | `fullscreen-fit` | 全画面で縦横の比が合わないときの合わせ方。`contain`、`cover`、`fill`（下の「全画面」） |
 | `flash-lite` | FSCommand2 を Flash Lite として実行する（下の「Flash Lite の FSCommand2」） |
 
@@ -98,7 +99,7 @@ import { embed } from './flapp/web/flapp.js';
 const player = embed(document.body, 'movie.swf', { trust: false });
 ```
 
-`embed(target, src, { trust, encoding, matchPlayer, flashLite, streaming, allowFullScreen, allowFullScreenInteractive, fullscreenFit })` は、`target` の中に `<flapp-player>` を作って返します
+`embed(target, src, { trust, encoding, matchPlayer, flashLite, streaming, allowFullScreen, allowFullScreenInteractive, fullscreenFit, scale, salign })` は、`target` の中に `<flapp-player>` を作って返します
 （`target` が `<flapp-player>` なら、それを使います）。
 
 ## 届いた分からの再生（`streaming`）

@@ -65,7 +65,10 @@ for (let i = 0; i < 100; i++) movie.advance();
 | `decodeImage` | なし | `({ bytes, type }) => Promise<{ width, height, rgba }>`。スクリプトが画素を読む JPEG / PNG / GIF に使う |
 | `language` | `'en'` | `System.capabilities.language` の値 |
 | `encoding` | `'windows-1252'` | SWF 5 以前の文字列の文字コード（`TextDecoder` が受け付ける名前） |
-| `matchPlayer` | `false` | 見た目を実機に寄せる（インターレースの VP6 を映さない。整数倍に置いた埋め込みの H.263 / VP6 を、横方向に右隣の画素と混ぜる） |
+| `viewport` | `null` | ステージを映す枠の大きさ `{ width, height, ratio }`（px）。`null` ならステージと同じ。後から変えるときは `setViewport` |
+| `scaleMode` | `'showAll'` | 枠への合わせ方の初期値（`'showAll'`・`'noBorder'`・`'exactFit'`・`'noScale'`）。スクリプトが変えられる |
+| `align` | `''` | 揃える辺の初期値（`T`・`B`・`L`・`R` の組み合わせ。省略すると中央）。スクリプトが変えられる |
+| `matchPlayer` | `false` | 見た目を実機に寄せる（回転・傾き・裏返しをした端末のフォントの文字欄と、インターレースの VP6 を映さない。整数倍に置いた埋め込みの H.263 / VP6 を、横方向に右隣の画素と混ぜる） |
 | `fscommand2` | なし | `(command, args, { setVariable }) => number \| string`。Flash Lite の FSCommand2 を実行する。省略すると読み飛ばす |
 | `fullscreen` | なし | スクリプトによる全画面を任せる `{ allowed, screen, enter, exit, allowedInteractive, restrictKeys }`。書き方は `src/player/movie.js` の `load` の説明。省略すると、何も起きない |
 

@@ -7,7 +7,7 @@ Flapp は、Claude Code に Flash の仕様書（SWF File Format Specification v
 仕様書に書かれていない挙動は、同じ SWF を実機（Adobe Animate に付いている Flash Player のデバッガ版）で再生し、`trace()` の出力や画面と突き合わせて合わせています。
 実機は挙動を確かめるためだけに使い、そのコードは解析も移植もしていません。
 
-この wiki は、2.1.0（2026 年 12 月）に合わせて書いています。
+この wiki は、2.2.0（2026 年 12 月）に合わせて書いています。
 
 # 機能
 
