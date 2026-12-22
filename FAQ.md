@@ -52,7 +52,8 @@ iPhone（Safari）と Android（Chrome）の画面でも使えるように作っ
 
 ### 大きい SWF で、再生が始まるまで待たされます
 
-`<flapp-player>` に `streaming` を付けると、全部届くのを待たずに、届いた分から再生します。→ [[使い方|Usage]]
+`<flapp-player>` に `streaming` を付けると、全部届くのを待たずに、届いた分から再生します。圧縮の種類は問いません（無圧縮・zlib は 2.0.0 から、LZMA は 2.1.0 から）。
+→ [[使い方|Usage]]
 
 ### ファイルを小さくしたい
 
