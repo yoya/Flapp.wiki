@@ -23,7 +23,7 @@ npm run serve
    切り替えると、最初から読み直します。
  * 「全画面」のボタンで画面いっぱいに映せます。縦横の比が合わないときの合わせ方は、一覧か、全画面の中のボタンで選べます（FLV は、いつも全体を収めます）。
    SWF 自身が全画面にするのは、「allowFullScreen」をオンにしたときだけです。携帯の SWF では、「携帯の SWF」もオンにします。
- * 「ブラウザの枠いっぱい」のボタンでは、端末の全画面にせずに、ブラウザの表示領域いっぱいに映します（2.2.0 より後）。Esc か右上の × で戻ります。
+ * 「ブラウザの枠いっぱい」のボタンでは、端末の全画面にせずに、ブラウザの表示領域いっぱいに映します（2.3.0 から）。Esc か右上の × で戻ります。
    合わせ方も、右上のボタンで選べます（FLV は、いつも全体を収めます）。ボタンは、操作が 3 秒なければ隠れます。全画面と違って、キーは制限しません。
 
 URL のパラメータ:
@@ -62,7 +62,7 @@ Flash の `<embed>` の代わりです。大きさは SWF のステージの大�
 | `allowFullScreen` | `"true"` なら、SWF のスクリプトが、利用者の操作の直後に全画面にするのを許す（下の「全画面」） |
 | `allowFullScreenInteractive` | `allowFullScreen` に加えて `"true"` にすると、文字も打てる全画面（`fullScreenInteractive`）も許す |
 | `scale`、`salign` | CSS で決めた枠への、ステージの置き方。`scale` は `showall`（既定）、`noborder`、`exactfit`、`noscale`。`salign` は寄せる辺で、`t`・`b`・`l`・`r` の組み合わせ（下の「枠いっぱいの表示」） |
-| `box-fit` | CSS で決めた枠での合わせ方を、SWF に任せずに決める。値は `fullscreen-fit` と同じ（2.2.0 より後） |
+| `box-fit` | CSS で決めた枠での合わせ方を、SWF に任せずに決める。値は `fullscreen-fit` と同じ（2.3.0 から） |
 | `fullscreen-fit` | 全画面で縦横の比が合わないときの合わせ方。`contain`、`cover`、`fill`（下の「全画面」） |
 | `flash-lite` | FSCommand2 を Flash Lite として実行する（下の「Flash Lite の FSCommand2」） |
 
