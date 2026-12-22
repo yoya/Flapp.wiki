@@ -68,6 +68,22 @@ for (let i = 0; i < 100; i++) movie.advance();
 | `matchPlayer` | `false` | 見た目を実機に寄せる（インターレースの VP6 を映さない。整数倍に置いた埋め込みの H.263 / VP6 を、横方向に右隣の画素と混ぜる） |
 | `fscommand2` | なし | `(command, args, { setVariable }) => number \| string`。Flash Lite の FSCommand2 を実行する。省略すると読み飛ばす |
 
+## `Movie.stream(source, options)`
+
+SWF を受け取りながら再生します。`source` は、バイト列を少しずつ返すもの（`fetch` の応答の `body` などの `ReadableStream` か、非同期の反復）です。
+
+```js
+const abort = new AbortController();
+const res = await fetch('movie.swf', { signal: abort.signal });
+const movie = await Movie.stream(res.body, { size: Number(res.headers.get('Content-Length')) || undefined });
+```
+
+ * オプションは `Movie.load` と同じものと、`size`（全体のバイト数。圧縮されたままの大きさ）です。`size` は AS3 の `bytesTotal` になります。省略すると、全部届くまで 0 です。
+   HTTP の圧縮（`Content-Encoding`）があると、`Content-Length` は SWF の大きさと合わないので、渡さないでください。
+ * 最初のフレームが届くと `Movie` を返します。残りは、`advance()` を呼ぶたびに、届いた分を足します。
+ * `movie.loading` は、全部届いて足し終わるまで真です。
+ * 途中で切れると、警告（`loading stopped: …`）を残します。ムービーを捨てるときは、`source` の方を止めてください（`fetch` なら `AbortController`）。
+
 ## `network`
 
 プレイヤーは自分では通信しません。渡したときだけ、移動と読み込みをこの関数に任せます。どの URL を許すかは、ホストが決めます。
@@ -109,6 +125,7 @@ prepare(sounds): Promise             再生前の準備（復号など）。soun
 play(sound, options): handle         options = { offset, inPoint, outPoint, loops, envelope, volume }
 stop(handle)
 setVolume(handle, volume)            volume は { ll, lr, rl, rr }（0〜1 を基準とする倍率）
+append(handle, sound, options)       省略できる。options = { time, inPoint }。鳴っているストリーム音に、続きをつなぐ（Movie.stream のとき）
 ```
 
 ブラウザ用の実装は `src/audio/webaudio.js` の `WebAudioOutput`（`resume()` で、利用者の操作の後に鳴らし始めます）。
@@ -151,6 +168,7 @@ const movie = await Movie.load(bytes, {
 | `version` | SWF のバージョン |
 | `isAS3` | ActionScript 3 の SWF か（FileAttributes の ActionScript3 フラグ） |
 | `backgroundColor` | 背景色（SetBackgroundColor が無ければ `null`） |
+| `loading` | `Movie.stream` で、まだ全部は届いていないか |
 | `warnings` | 警告の配列（取り出したら空にしてよい） |
 | `traces` | `trace` オプションが無いときの `trace()` の出力 |
 | `requests` | スクリプトが要求した URL `{ kind, url, target, method }` |
@@ -180,7 +198,7 @@ const movie = await Movie.load(bytes, {
 | メソッド | 意味 |
 |---|---|
 | `new CanvasRenderer(canvas)` | `HTMLCanvasElement` か `OffscreenCanvas` |
-| `prepare(movie)` | JPEG / PNG / GIF のビットマップを復号する。文字の幅を測る関数を `movie.measureText` に入れる。待たずに描くと、それらの塗りは描かれない |
+| `prepare(movie)` | JPEG / PNG / GIF のビットマップを復号する（`Movie.stream` では、後から届く画像も、使うフレームより先に復号するようになる）。文字の幅を測る関数を `movie.measureText` に入れる。待たずに描くと、それらの塗りは描かれない |
 | `render(movie, scale)` | 今の表示リストを描く。`scale` はステージ 1 px あたりのデバイスピクセル数。キャンバスの大きさは、これが合わせる |
 | `rasterizer()` | `Movie.load` の `rasterize` に渡す関数 |
 | `decoded()` | 描く途中で始めた画像の復号（読み込んだ画像など）が済むのを待つ |

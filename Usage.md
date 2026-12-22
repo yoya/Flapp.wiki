@@ -39,7 +39,7 @@ URL のパラメータ:
 ```
 
 Flash の `<embed>` の代わりです。大きさは SWF のステージの大きさで、CSS で変えられます。動く例は `web/embed-demo.html`
-（`?swf=` で別の SWF、`&trust` で信用する SWF として動かす）です。
+（`?swf=` で別の SWF、`&trust` で信用する SWF として動かす、`&streaming` で届いた分から再生する）です。
 
 ## 属性
 
@@ -54,9 +54,10 @@ Flash の `<embed>` の代わりです。大きさは SWF のステージの大�
 | `redirect-to` | 試験用。localhost の起点（`http://127.0.0.1:18124` など）。→ [安全の方針](https://github.com/yoya/Flapp/wiki/Security) |
 | `encoding` | SWF 5 以前の文字コード。省略すると、ブラウザの言語から決める |
 | `match-player` | 実機と同じに映さないものを映さない（`?matchPlayer` と同じ） |
+| `streaming` | 全部届くのを待たずに、届いた分から再生する（下の「届いた分からの再生」） |
 | `flash-lite` | FSCommand2 を Flash Lite として実行する（下の「Flash Lite の FSCommand2」） |
 
-`src` を変えると読み直します。ほかの属性を変えると、同じ SWF を最初から読み直します。
+`src` を変えると読み直します。ほかの属性を変えると、同じ SWF を最初から読み直します（`streaming` のときは、サーバから取り直します）。
 
 ## プロパティ・メソッド
 
@@ -70,7 +71,7 @@ Flash の `<embed>` の代わりです。大きさは SWF のステージの大�
 
 | イベント | `event.detail` |
 |---|---|
-| `loaded` | `{ version, frameRate }` |
+| `loaded` | `{ version, frameRate }`。再生を始めたとき（`streaming` では、まだ全部は届いていないことがある） |
 | `trace` | `trace()` の文字列。信用しないときは、スクリプトが要求した URL も（`[getURL] …（信用していないので、開きも読みもしません）`） |
 | `warning` | 警告の文字列（未対応の機能など） |
 | `error` | 読めなかった理由の文字列（HTTP のエラー、壊れた SWF など） |
@@ -89,8 +90,22 @@ import { embed } from './flapp/web/flapp.js';
 const player = embed(document.body, 'movie.swf', { trust: false });
 ```
 
-`embed(target, src, { trust, encoding, matchPlayer, flashLite })` は、`target` の中に `<flapp-player>` を作って返します
+`embed(target, src, { trust, encoding, matchPlayer, flashLite, streaming })` は、`target` の中に `<flapp-player>` を作って返します
 （`target` が `<flapp-player>` なら、それを使います）。
+
+## 届いた分からの再生（`streaming`）
+
+```html
+<flapp-player src="movie.swf" streaming></flapp-player>
+```
+
+ * まだ届いていないフレームの手前では、実機と同じく、届くまで待ちます。読み込みの進み具合を見るスクリプト（`getBytesLoaded()`、`ifFrameLoaded`、AS3 の `progress` など）も、
+   届いた分に合わせて動きます。
+ * メインのタイムラインにストリーム音がある SWF で、受信が音に追いつかなくなると、音と再生ヘッドを止めて、続きを 5 秒ぶんためてから再開します。
+   ためる秒数は、スクリプトの `_soundbuftime`（AS3 は `SoundMixer.bufferTime`）で変えられます。
+ * 途中で通信が切れると、`warning` のイベントを残して止まります。
+ * `stop()`、要素の取り外し、別の SWF への切り替えでは、受信も止めます。
+ * LZMA 圧縮（ZWS）の SWF は、全部届いてから再生を始めます。スクリプトが読み込む SWF（`loadMovie`、`Loader`）も、全部届いてから表示します。
 
 ## 動き
 

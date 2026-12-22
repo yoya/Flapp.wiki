@@ -10,7 +10,7 @@ Flapp のテストは、**実機の出力を答えにする**のが基本です�
 npm test          # node --test
 ```
 
-Node.js だけで動きます（描画はしません。trace、表示リストの状態、復号の結果などを比べます）。1.4.1 の時点で 426 件です。
+Node.js だけで動きます（描画はしません。trace、表示リストの状態、復号の結果などを比べます）。2.0.0 の時点で 501 件です。
 
 # 中身
 
@@ -22,6 +22,7 @@ Node.js だけで動きます（描画はしません。trace、表示リスト�
 | `button.test.js` | ボタンのイベント。入力の手順を与えて、実機に同じ入力を送って取った trace と比べる |
 | `textinput.test.js` | テキストフィールドへの入力（フォーカス、打鍵、選択、`restrict`、`maxChars`） |
 | `parse`・`reader`・`shape`・`morph`・`display`・`text`・`bitmap`・`drawing`・`filters`・`filterspec`・`movie` | 解析、図形、描画 API、フィルタ、表示リストなど |
+| `stream.test.js` | 届いた分ずつの解析（全部まとめて読んだ結果と同じになること）と、ストリーミング再生（少しずつ送ったときの実機の trace と比べる） |
 | `sound.test.js` | 音のタグ、復号（ADPCM は ffmpeg の復号結果と比べる）、鳴らす時機 |
 | `video.test.js` | H.263・Screen Video・VP6 の復号（ffmpeg で復号した結果と比べる）、埋め込みのビデオ、FLV |
 | `netlocal.test.js` | 通信で送る中身（メソッド、URL、Content-Type、ヘッダ、本文）。実機が送った内容と照らした値 |
@@ -36,11 +37,12 @@ Node.js だけで動きます（描画はしません。trace、表示リスト�
 
 | 場所 | 中身 | 作り方 |
 |---|---|---|
-| `test/fixtures/*.swf` | テスト用の SWF（202 本） | 下の 3 つ |
-| `test/as/*.as` | ActionScript 1 / 2 のソース（64 本） | `node tools/mkas.js` で `as-*.swf` に |
-| `test/as3/*.as` | ActionScript 3 のソース（79 本） | `node tools/mkas3.js` で `as3-*.swf` に |
+| `test/fixtures/*.swf` | テスト用の SWF（229 本） | 下の 3 つ |
+| `test/as/*.as` | ActionScript 1 / 2 のソース（79 本） | `node tools/mkas.js` で `as-*.swf` に |
+| `test/as3/*.as` | ActionScript 3 のソース（91 本） | `node tools/mkas3.js` で `as3-*.swf` に |
 | `tools/mkfixtures.js` | 図形・表示リスト・アクション・音・ビデオなどの SWF を、仕様書どおりにバイト列で組む | `npm run fixtures` |
-| `test/expected/*.trace.txt` | 実機の trace（190） | `npm run oracle` |
+| `test/expected/*.trace.txt` | 実機の trace（215） | `npm run oracle` |
+| `test/expected/*.drip.txt` | 少しずつ送った SWF の、実機の trace（18） | localhost のサーバから、1 フレームずつ間を空けて送って取る |
 | `test/expected/*.png` | 実機の画面（124） | `npm run oracle` |
 | `tools/assets/` | 音とビデオの素材と、ffmpeg で復号した答え | `tools/mkfixtures.js` と `tools/mksamples.js`、`tools/mkvp6.js` |
 
